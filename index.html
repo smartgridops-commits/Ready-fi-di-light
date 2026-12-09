@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Make It Hot</title>
-<meta name="claude:search" content="An interactive party-prep checklist for the Gimme Di Light year-end throwback street dance. Staff tick off outfit, competition-prep and essentials items and a big thermometer rises from cold to red hot with a fun temperature reading. Navy night-party look with string lights and a painted zinc fence, like a dancehall flyer.">
+<title>Ready Fi Di Light</title>
+<meta name="description" content="Tick off yuh prep and watch yuh temperature rise! Gimme Di Light · Fri, Dec 11 · 5 PM · Washington Blvd.">
+<meta property="og:title" content="Ready Fi Di Light">
+<meta property="og:description" content="Tick off yuh prep and watch yuh temperature rise! Fri, Dec 11 · 5 PM · Washington Blvd.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#111a33">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Archivo:wght@400;600;800&display=swap">
 <style>
@@ -38,7 +42,7 @@ header p b{color:var(--ink)}
 </style>
 <div class="lights" aria-hidden="true"><div class="bulbs" id="bulbs"></div></div>
 <header class="band" style="padding-bottom:8px">
-  <h1>Make it hot</h1>
+  <h1>Ready fi di Light</h1>
   <p><b>Gimme Di Light · Fri, Dec 11 · 5 PM · Washington Blvd.</b> Tick off everything yuh have ready and watch yuh temperature rise. Reach red hot and yuh ready fi di Light-Up!</p>
 </header>
 
@@ -185,7 +189,7 @@ list.addEventListener("change",render);
 $("reset").addEventListener("click",()=>{boxes.forEach(b=>b.checked=false);render()});
 $("copy").addEventListener("click",async()=>{
   const {deg,lv,k}=render();
-  const txt=`My Gimme Di Light temperature: ${deg}° (${lv[1].replace("!","")}), ${k} of ${total} ready! Fri, Dec 11, 5 PM at Washington Blvd. Check yuh temperature!`;
+  const txt=`My Gimme Di Light temperature: ${deg}° (${lv[1].replace("!","")}), ${k} of ${total} ready! Fri, Dec 11, 5 PM at Washington Blvd. Check yuh temperature: ${location.href.split("#")[0]}`;
   const btn=$("copy");
   try{await navigator.clipboard.writeText(txt);btn.textContent="Copied! Paste in di group"}catch(e){btn.textContent="Copy didn’t work here"}
   setTimeout(()=>btn.textContent="Copy my temperature",2200);
