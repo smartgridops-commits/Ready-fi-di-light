@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make It Hot</title>
+<meta name="claude:search" content="An interactive party-prep checklist for the Gimme Di Light year-end throwback street dance. Staff tick off outfit, competition-prep and essentials items and a big thermometer rises from cold to red hot with a fun temperature reading. Navy night-party look with string lights and a painted zinc fence, like a dancehall flyer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Archivo:wght@400;600;800&display=swap">
+<style>
+/* VOICE: loud, playful dancehall flyer, Jamaican patois, hype not hard sell
+   IDEA: a street-dance heat gauge: the yaad's thermometer rising as you get ready
+   PICTURE: a big glowing thermometer with the live temperature and verdict beside it
+   COLOUR and TYPE: event navy ground, gold lead, mint support, red-hot accent; Oswald (the promo lettering) + Archivo
+   LAYOUT: gauge left, checklist right on wide; gauge then list on phones; lights on top, zinc fence at the foot */
+:root{color-scheme:dark;--bg:#111a33;--panel:#1b2647;--ink:#fff6e0;--mut:#c9cfe4;--gold:#ffc83d;--mint:#6fdba4;--hot:#ff4b3e;--line:#2c3a6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.lights{position:relative;height:56px;background:linear-gradient(#0b1226,transparent)}
+.lights::before{content:"";position:absolute;left:0;right:0;top:16px;height:2px;background:#3a4570}
+.bulbs{position:absolute;left:3%;right:3%;top:10px;display:flex;justify-content:space-between}
+.bulbs i{width:12px;height:18px;border-radius:50% 50% 45% 45%;display:block;transition:box-shadow .4s,opacity .4s}
+.bulbs i:nth-child(even){margin-top:8px}
+header{text-align:left}
+header h1{margin:0;font-size:clamp(40px,7vw,72px);line-height:1;color:var(--gold);text-wrap:balance}
+header p{margin:.4em 0 0;color:var(--mut);font-size:17px;max-width:60ch}
+header p b{color:var(--ink)}
+</style>
+<div class="lights" aria-hidden="true"><div class="bulbs" id="bulbs"></div></div>
+<header class="band" style="padding-bottom:8px">
+  <h1>Make it hot</h1>
+  <p><b>Gimme Di Light · Fri, Dec 11 · 5 PM · Washington Blvd.</b> Tick off everything yuh have ready and watch yuh temperature rise. Reach red hot and yuh ready fi di Light-Up!</p>
+</header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.gauge{position:sticky;top:16px;background:var(--panel);border-radius:22px;padding:24px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:center;border:1px solid var(--line)}
+.tube{position:relative;height:380px;width:120px}
+.glass{position:absolute;left:38px;top:0;width:44px;height:310px;border-radius:22px;background:#0c1328;border:4px solid #e8ecf6;overflow:hidden}
+.merc{position:absolute;left:0;right:0;bottom:0;height:8%;border-radius:0 0 18px 18px;transition:height .7s cubic-bezier(.2,.9,.3,1.2),background .7s}
+.bulb{position:absolute;left:18px;top:292px;width:84px;height:84px;border-radius:50%;border:4px solid #e8ecf6;transition:background .7s,box-shadow .7s}
+.ticks{position:absolute;left:90px;top:12px;height:290px;display:flex;flex-direction:column;justify-content:space-between;font:600 12px Archivo;color:var(--mut)}
+.ticks span::before{content:"";display:inline-block;width:10px;height:2px;background:#e8ecf6;vertical-align:middle;margin-right:6px}
+.read .deg{font-size:clamp(64px,9vw,96px);line-height:.95;transition:color .5s}
+.read .lvl{font-family:Oswald,sans-serif;font-size:26px;line-height:1.1;text-transform:uppercase;margin:.2em 0 .3em}
+.read .msg{color:var(--mut);margin:0}
+.read .cnt{margin-top:12px;font-weight:800;color:var(--mint)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.bar button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:800}
+.bar button.pri{background:var(--gold);border-color:var(--gold);color:#111a33}
+.done .bulb{animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(255,75,62,.25),0 0 60px rgba(255,75,62,.8)}}
+@media(max-width:760px){.main{grid-template-columns:minmax(0,1fr)}.gauge{position:static}}
+@media(max-width:380px){.gauge{grid-template-columns:96px minmax(0,1fr);padding:18px}.tube{transform:scale(.8);transform-origin:top left;height:310px}}
+</style>
+<main class="band main" style="padding-top:12px">
+  <section class="gauge" id="gauge" aria-live="polite">
+    <div class="tube" aria-hidden="true">
+      <div class="glass"><div class="merc" id="merc"></div></div>
+      <div class="bulb" id="bulb"></div>
+      <div class="ticks"><span>Red hot</span><span>Hot</span><span>Warm</span><span>Cool</span><span>Cold</span></div>
+    </div>
+    <div class="read">
+      <div class="big deg" id="deg">20°</div>
+      <div class="lvl" id="lvl">Cold</div>
+      <p class="msg" id="msg">Yuh cold like Blue Mountain mist. Start tick!</p>
+      <div class="cnt" id="cnt">0 of 15 ready</div>
+      <div class="bar">
+        <button class="pri" id="copy" type="button">Copy my temperature</button>
+        <button id="reset" type="button">Start over</button>
+      </div>
+    </div>
+  </section>
+
+  <style>
+  .group{margin:0 0 28px}
+  .group h2{margin:0 0 10px;font-size:28px;color:var(--gold);display:flex;align-items:baseline;gap:12px}
+  .group h2 small{font:700 14px Archivo;color:var(--mint);text-transform:none}
+  .item{display:flex;gap:14px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line);margin-bottom:8px;cursor:pointer;transition:background .25s,border-color .25s}
+  .item input{appearance:none;flex:none;width:28px;height:28px;margin:0;border-radius:8px;border:2px solid #8b96bd;background:#0c1328;display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s}
+  .item input:checked{background:var(--gold);border-color:var(--gold)}
+  .item input:checked::after{content:"";width:8px;height:14px;border:solid #111a33;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+  .item input:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+  .item span{padding-top:2px}
+  .item b{display:block}
+  .item em{font-style:normal;color:var(--mut);font-size:15px}
+  .item a{color:var(--mint);font-weight:800}
+  .item:has(input:checked){border-color:#5a4a1a;background:#232c4f}
+  </style>
+  <div id="list"></div>
+</main>
+
+<style>
+.fence{height:110px;display:flex;align-items:flex-end;margin-top:8px}
+.fence i{flex:1;height:var(--h);background:var(--c) repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 3px,rgba(0,0,0,.12) 3px 6px,transparent 6px 9px);border-left:1px solid rgba(0,0,0,.25)}
+footer{padding:14px max(5vw,16px) 20px;color:var(--mut);font-size:14px}
+footer b{color:var(--ink)}
+</style>
+<footer>Hosted by the Washington Blvd Social Committee. Updates in the <b>W/Blvd Social Group</b>. Your ticks are saved on this device only.</footer>
+<div class="fence" id="fence" aria-hidden="true"></div>
+
+<script>
+{
+const ITEMS=[
+ {g:"Di fit",n:"Fi look good",items:[
+  ["Era picked","’80s, ’90s or ’00s, yuh choose"],
+  ["Outfit locked and loaded","Raided di closet: yours, yuh mother’s or yuh granny’s"],
+  ["Accessories on deck","Chain, hoops, shades, Kangol, bandana or fitted"],
+  ["Shoes yuh can dance inna all night",""]]},
+ {g:"Di competitions",n:"Prizes a fly",items:[
+  ["Runway walk practised","Fi di Era Parade, best-dressed in each era wins"],
+  ["Dance moves dusted off","Bogle, Butterfly, Dutty Wine, Gully Creepa"],
+  ["Old-school playlist run through","Fi Finish Di Lyrics: know di words!"],
+  ["Daily pop quiz answered","At lunch in di group, first all-correct wins"]]},
+ {g:"Di essentials",n:"Cover yuh bases",items:[
+  ["Phone fully charged","Fi di zinc-fence photo booth"],
+  ["Ride home sorted","It run till 11 PM"],
+  ["Crew linked up",""],
+  ["Energy saved up","Rest up, it’s a long night"]]},
+ {g:"On di night",n:"Friday, Dec 11",items:[
+  ["Reaching from 5 PM","Don’t miss di warm-up"],
+  ["In position fi 6:45 PM","Competitions start sharp"],
+  ["Ready fi di Light-Up at 7:45 PM","Then non-stop throwback hits after hits"]]}
+];
+const LEVELS=[
+ [0,"Cold","Yuh cold like Blue Mountain mist. Start tick!"],
+ [.2,"Cool","A likkle warmth a come… but yuh nuh reach yet."],
+ [.4,"Warming up","Yuh a heat up! Nuh stop now."],
+ [.6,"Hot","Now we talking! Di yaad can feel yuh."],
+ [.8,"Pepper hot","Scotch bonnet levels! Just a few more boxes."],
+ [1,"Red hot!","YUH READY FI GIMME DI LIGHT! See yuh Friday!"]
+];
+const KEY="gdl-make-it-hot-v1";
+const list=document.getElementById("list");
+let n=0;
+list.innerHTML=ITEMS.map(g=>`<section class="group"><h2>${g.g} <small>${g.n}</small></h2>${g.items.map(([t,s])=>{const id="c"+(n++);return `<label class="item" for="${id}"><input type="checkbox" id="${id}"><span><b>${t}</b>${s?`<em>${s}</em>`:""}</span></label>`}).join("")}</section>`).join("");
+const boxes=[...list.querySelectorAll("input")];
+const total=boxes.length;
+
+let saved=[];
+try{saved=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){}
+boxes.forEach(b=>{b.checked=saved.includes(b.id)});
+
+const bulbs=document.getElementById("bulbs");
+const bc=["#ffc83d","#3ddc84","#fff1c2","#ff5a4e"];
+bulbs.innerHTML=Array.from({length:18},(_,i)=>`<i style="background:${bc[i%4]}"></i>`).join("");
+const bl=[...bulbs.children];
+
+const fence=document.getElementById("fence");
+const fc=["#b8bcc4","#c94a3a","#a9aeb7","#1f8a4c","#d9a62e","#b3b7bf","#c94a3a","#1f8a4c","#c0c4cb","#d9a62e","#aeb2ba","#c94a3a","#1f8a4c","#b8bcc4","#d9a62e","#a9aeb7"];
+const fh=[92,104,88,100,108,86,96,106,90,102,88,108,94,100,90,104];
+fence.innerHTML=fc.map((c,i)=>`<i style="--c:${c};--h:${fh[i]}px"></i>`).join("");
+
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+const col=p=>{const s=[[111,200,255],[255,200,61],[255,140,40],[255,75,62]];const x=p*3,i=Math.min(2,Math.floor(x));return `rgb(${mix(s[i],s[i+1],x-i)})`};
+const $=id=>document.getElementById(id);
+function render(){
+  const k=boxes.filter(b=>b.checked).length,p=k/total;
+  const deg=Math.round(20+p*25);
+  const lv=[...LEVELS].reverse().find(l=>p>=l[0]);
+  const c=col(p);
+  $("merc").style.height=(8+p*92)+"%";
+  $("merc").style.background=`linear-gradient(to top,${c},${col(Math.max(0,p-.15))})`;
+  $("bulb").style.background=c;
+  $("bulb").style.boxShadow=`0 0 ${20+p*50}px ${c}`;
+  $("deg").textContent=deg+"°";$("deg").style.color=c;
+  $("lvl").textContent=lv[1];$("msg").textContent=lv[2];
+  $("cnt").textContent=k===total?`All ${total} ready!`:`${k} of ${total} ready`;
+  $("gauge").classList.toggle("done",k===total);
+  bl.forEach((b,i)=>{const on=i/bl.length<p+.05;b.style.opacity=on?1:.35;b.style.boxShadow=on?`0 0 12px 3px ${getComputedStyle(b).backgroundColor}`:"none"});
+  try{localStorage.setItem(KEY,JSON.stringify(boxes.filter(b=>b.checked).map(b=>b.id)))}catch(e){}
+  return {deg,lv,k};
+}
+list.addEventListener("change",render);
+$("reset").addEventListener("click",()=>{boxes.forEach(b=>b.checked=false);render()});
+$("copy").addEventListener("click",async()=>{
+  const {deg,lv,k}=render();
+  const txt=`My Gimme Di Light temperature: ${deg}° (${lv[1].replace("!","")}), ${k} of ${total} ready! Fri, Dec 11, 5 PM at Washington Blvd. Check yuh temperature!`;
+  const btn=$("copy");
+  try{await navigator.clipboard.writeText(txt);btn.textContent="Copied! Paste in di group"}catch(e){btn.textContent="Copy didn’t work here"}
+  setTimeout(()=>btn.textContent="Copy my temperature",2200);
+});
+render();
+}
+</script>
+</body>
+</html>
